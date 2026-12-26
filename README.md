@@ -125,6 +125,23 @@ Bilinen eksikler:
 - CO₂ miktarı FAO'nun 2013 dünya ortalamasıyla hesaplanır (1 kg gıda için 2,5 kg).
 - Tarih, satış ve bağış kurallarının resmî metnine ulaşamadık. Gerçek kullanımdan önce güncel mevzuata göre doğrulanmalıdır.
 
+## İlk aşama: hane israf modeli (V14)
+
+Projenin ilk aşamasında, evlerdeki gıda israfı riskini tahmin eden ayrı bir model eğitildi. Verisinde fiyat, stok ve satış olmadığı için uygulamadaki indirim ve sipariş önerileri bu modeli kullanmaz.
+
+- **Veri hazırlığı:** Eksik ve hatalı kayıtlar temizlendi, kategorik veriler sayısallaştırıldı.
+- **Veri sızıntısını önleme:** `GroupKFold` ile aynı hanenin kayıtlarının hem eğitim hem test setine düşmesi engellendi.
+- **Model:** V1'den V14'e süren denemelerin sonunda birden çok modeli birleştiren bir topluluk modeli (stacking ensemble) seçildi.
+- **Araçlar:** Python, Google Colab, pandas, NumPy, scikit-learn, joblib.
+
+| Ölçüt | Skor |
+|---|---|
+| Doğruluk (accuracy) | %80,09 |
+| ROC-AUC | 0,8309 |
+| F1 | 0,8570 |
+
+Dosyalar `emine` dalındadır: [eğitilmiş model](https://github.com/Eminekocer/freshtrack/blob/emine/gida_israf_final_v14.joblib), [temizlenmiş veri](https://github.com/Eminekocer/freshtrack/blob/emine/temizlenmis_gida_israf_verisi_v4.csv), [ürünlerin raf ömrü tablosu](https://github.com/Eminekocer/freshtrack/blob/emine/urun_raf_omru_referans.csv).
+
 ## Geliştirme
 
 Komutlar `mobil` klasöründe çalışır:
@@ -153,7 +170,10 @@ Komutlar `mobil` klasöründe çalışır:
 | `model` | Modelin eğitimi (Python). `uv run train.py` satış verisini indirir, uygulamadaki tabloyu yeniler |
 | `sunum` | Deneme etiketleri ve ekran görüntüleri |
 | `tasarim` | Başta karşılaştırılan tasarım seçenekleri |
-| `arsiv` | İlk aşamanın hane anketi verisi ve modeli. Fiyat, stok ve satış içermediği için uygulamada kullanılmıyor |
+
+## Ekip
+
+Bu proje 3 kişilik bir yazılım mühendisliği ekibi tarafından geliştirilmektedir.
 
 ## Kaynaklar ve lisanslar
 
