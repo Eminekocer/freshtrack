@@ -155,3 +155,10 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# FreshTrack
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
