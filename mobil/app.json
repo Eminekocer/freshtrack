@@ -1,0 +1,86 @@
+{
+  "expo": {
+    "name": "FreshTrack",
+    "slug": "freshtrack",
+    "scheme": "freshtrack",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.freshtrack.raf",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "tr"
+      }
+    },
+    "android": {
+      "package": "com.freshtrack.raf",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFD60A",
+        "foregroundImage": "./assets/icon-foreground.png",
+        "monochromeImage": "./assets/icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/favicon.png",
+      "lang": "tr",
+      "name": "FreshTrack",
+      "themeColor": "#FDFEFF",
+      "backgroundColor": "#DFEAF6"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "headers": {
+            "Cross-Origin-Embedder-Policy": "require-corp",
+            "Cross-Origin-Opener-Policy": "same-origin"
+          }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 200,
+          "backgroundColor": "#EDF3FA"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Barkodu ve son kullanma tarihini okumak, eklediğin ürünün fotoğrafını çekmek için kamera kullanılır. Fotoğraflar telefondan çıkmaz.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Eklediğin ürüne galerinden fotoğraf seçmek için kullanılır. Fotoğraflar telefondan çıkmaz.",
+          "cameraPermission": "Barkodu ve son kullanma tarihini okumak, eklediğin ürünün fotoğrafını çekmek için kamera kullanılır. Fotoğraflar telefondan çıkmaz.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification.png",
+          "color": "#D92C1C"
+        }
+      ],
+      "expo-sqlite",
+      "expo-image",
+      "expo-asset",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
